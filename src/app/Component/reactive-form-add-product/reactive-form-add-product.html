@@ -1,0 +1,151 @@
+<div class="container mt-5">
+    <div class="form-container">
+      <h3 class="form-header">Add New Product</h3>
+
+      <form (ngSubmit)="AddNewProduct()" [formGroup]="bookFormGroup" #AddProduct="ngForm" >
+        <!-- Name Input -->
+        <div class="mb-3">
+          <label for="productName" class="form-label">Product Name</label>
+          <input
+            type="text"
+            class="form-control"
+            id="productName"
+            placeholder="Enter product name"
+            required
+       formControlName="productName"
+       [ngClass]="
+       {'is-invalid':(productNameMethod?.touched||productNameMethod?.dirty)&&productNameMethod?.invalid,
+        'is-valid':productNameMethod?.valid
+       }"
+          />
+     <div class="invalid-feedback">
+        @if( productNameMethod?.errors?.['required']){
+        <p>name is required</p>
+        }@else if (productNameMethod?.errors?.['minlength']) {
+
+        <p>minlength at least 3 char</p>
+        }
+      </div>
+        </div>
+
+        <!-- productQuantity Input -->
+        <div class="mb-3">
+          <label for="productQuantity" class="form-label">Quantity</label>
+          <input
+            type="number"
+            class="form-control"
+            id="productQuantity"
+            placeholder="enter product quantity"
+            required
+           formControlName="productQuantity"
+            
+          />
+        </div>
+
+        <!-- productPrice input -->
+        <div class="mb-3">
+          <label for="productPrice" class="form-label">Price</label>
+          <input
+            type="text"
+            class="form-control"
+            id="productPrice"
+            placeholder="Enter product Price"
+            required
+
+            name="productPrice"
+            formControlName="productPrice"
+            [ngClass]="
+             {'is-invalid':(productPriceMethod?.touched||productPriceMethod?.dirty)&&productPriceMethod?.invalid,
+               'is-valid':productPriceMethod?.valid
+             }"
+          />
+          <div class="invalid-feedback">
+        @if( productPriceMethod?.errors?.['required']){
+        <p>product Price is required</p>
+        }
+      </div>
+        </div>
+
+        <!--productImgURl input -->
+        <div class="mb-3">
+          <label for="productImgURl" class="form-label">product ImgURl</label>
+          <input
+            type="text"
+            class="form-control"
+            id="productImgURl"
+            placeholder="Enter product Price"
+            required
+
+            name="productImgURl"
+            formControlName="productImgURl"
+            [ngClass]="
+             {'is-invalid':(productImgURlMethod?.touched||productImgURlMethod?.dirty)&&productImgURlMethod?.invalid,
+               'is-valid':productImgURlMethod?.valid
+             }"
+          />
+          <div class="invalid-feedback">
+        @if( productImgURlMethod?.errors?.['required']){
+        <p>image is required</p>
+        }@else if (productImgURlMethod?.errors?.['minlength']) {
+
+        <p>minlength at least 3 char</p>
+        }
+      </div>
+        </div>
+
+
+        <!--productsDetailsinput -->
+        <div class="mb-3">
+          <label for="productsDetails" class="form-label">products Detailsinput </label>
+          <input
+            type="text"
+            class="form-control"
+            id="productsDetails"
+            placeholder="Enter products Details"
+            required
+
+            name="productsDetails"
+            formControlName="productsDetails"
+            [ngClass]="
+             {'is-invalid':(productsDetailsMethod?.touched||productsDetailsMethod?.dirty)&&productsDetailsMethod?.invalid,
+               'is-valid':productsDetailsMethod?.valid
+             }"
+          />
+          <div class="invalid-feedback">
+        @if( productsDetailsMethod?.errors?.['required']){
+        <p>products Details is required</p>
+        }@else if (productsDetailsMethod?.errors?.['minlength']) {
+
+        <p>minlength at least 3 char</p>
+        }
+      </div>
+        </div>
+ <!-- catatId input -->
+        <div class="mb-3">
+          <label for="catatId" class="form-label">catatId</label>
+          <input
+            type="number"
+            class="form-control"
+            id="catatId"
+            placeholder="Enter catatId"
+            required
+
+            name="catatId"
+            formControlName="catatId"
+            
+          />
+        </div>
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="btn btn-custom w-100"
+       [disabled]="AddProduct.invalid"
+        >
+          Submit
+        </button>
+      </form>
+
+      <!-- Footer -->
+      
+    </div>
+  </div>

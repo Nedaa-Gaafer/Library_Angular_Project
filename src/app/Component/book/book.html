@@ -1,0 +1,51 @@
+<!-- parent component -->
+<div class="container">
+    <!-- <form action="" class="mb-4" style="margin-top:100px">
+        <input type="text" 
+               class="form-control" 
+               placeholder="Search Products..." 
+               [(ngModel)]="FilterByName"  [ngModelOptions]="{standalone: true}"
+               name="FilterByName">
+    </form> -->
+    <h5>{{ date | date : 'medium' }}</h5>
+    <h6><p>{{"123456232345" | cridet}}</p></h6>
+    <a class="btn btn-primary" routerLink="/addproduct" routerLinkActive="active"  >Add New Product</a>
+  <div class="row" style="margin-top:100px">
+    @for(items of productsAfterSearch ;track items.id ){
+    <div class="col-3">
+      <div class="card" style="width: 18rem" appCardStyle color = "blue">
+        <img [src]="items.productImgURl" class="card-img-top" alt="..." />
+        <div class="card-body">
+          <h5 class="card-title" [ngClass]="{ 'bg-warning': items.productQuantity === 1 }">{{ items.productName }}</h5>
+          <!-- <h5 class="card-title" [ngStyle]="{ 'background-color': items.productQuantity === 1 ? 'yellow' : '' }">{{ items.productName }}</h5> -->
+         <!-- <h5 class="card-title" [class.bg-warning]="items.productQuantity === 1" >{{ items.productName }}</h5> -->
+        <!--
+         <h5 class="card-title" [style.background-color]="items.productQuantity === 1 ? 'yellow' : ''">{{ items.productName }}</h5>--> 
+          
+          <p>{{ items.productPrice | currency  }}</p>
+          <p>qty:{{ items.productQuantity  }}</p>
+          @switch (items.productQuantity){ @case (0) {
+          <p class="text-danger">out of stock</p>
+          } @case (1) {
+          <p class="text-warning">last item in stock</p>
+
+          } @default {
+          <p class="text-success">in stock</p>
+
+          } }
+          
+          <button (click)="addtocart(items)" href="#" class="btn btn-primary" [disabled]="items.productQuantity === 0">add to cart</button>
+          <button style ="margin-left:30px" [routerLink]="['/books/',items.id]" class="btn btn-primary">Show Details</button>
+
+        
+        </div>
+      </div>
+    </div>
+
+    }@empty {
+    <p class="text-danger text-center">no products</p>
+    }
+  </div>
+</div>
+
+ 

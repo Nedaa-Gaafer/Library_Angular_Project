@@ -1,0 +1,37 @@
+<div class="container">
+    <form action="" class="mb-4" style="margin-top:100px">
+        <input type="text" 
+               class="form-control" 
+               placeholder="Search Products..." 
+               [(ngModel)]="FilterByNameInParent"  [ngModelOptions]="{standalone: true}"
+               name="FilterByName">
+    </form>
+  <div class="row" style="margin-top:100px">
+<!-- chield -->
+    <app-book (bookEvent)="addToCartInParent($event)" [FilterByName] ="FilterByNameInParent"></app-book>
+    <div class="container">
+  <table class="table table-dark table-striped">
+<thead>
+  <tr>
+    <th>name</th>
+    <th>quantity</th>
+    <th>price</th>
+    <th>action</th>
+
+  </tr>
+</thead>
+<tbody>
+  @for (i of boolList ; track i.id) {
+      <tr>
+<td>{{i.productName}}</td>
+<td>{{i.productQuantity}}</td>
+<td>{{i.productPrice}}</td>
+<td><button  href="#" class="btn btn-danger">Delete</button>
+</td>
+
+  </tr>
+
+  }
+</tbody>
+</table>
+</div>

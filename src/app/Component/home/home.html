@@ -1,0 +1,11 @@
+<h1>{{ storeProp.storeName }}</h1>
+<img src="{{ storeProp.storeLogo }}" />
+
+<ul>
+  
+
+  @for(i of storeProp.storeBranches; track i){
+  <li>{{ i }}</li>
+  }
+</ul>
+
